@@ -3,315 +3,283 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kebab & Tacos Dejvická | Dejvická 176/1, Praha 6</title>
-  <meta name="description" content="Kebab & Tacos Dejvická na rohu Václavkova u Vítězného náměstí, Praha 6. French Tacos, Kapsalon, Shawarma Döner, Dürüm i Halloumi s hummusem." />
+  <title>Kebab &amp; Tacos Dejvická | Dejvická 176/1, Praha 6</title>
+  <meta name="description" content="Kebab & Tacos Dejvická na rohu Václavkova u Kulaťáku, Praha 6. French Tacos, Kapsalon, Shawarma s BBQ a olivami, Dürüm i Halloumi." />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
       theme: {
         extend: {
           colors: {
-            midnight: '#14171C',
-            crisp: '#F9F7F3',
-            fiery: '#D94A26',
-            limegold: '#D99B26',
+            paper: '#F4F1EA',
+            jet: '#121212',
+            fiery: '#FF4D1C',
+            cobalt: '#1D4ED8',
+            sticker: '#FACC15',
           },
           fontFamily: {
-            display: ['Bricolage Grotesque', 'system-ui', 'sans-serif'],
-            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+            display: ['Space Grotesk', 'system-ui', 'sans-serif'],
+            mono: ['Space Mono', 'monospace'],
           }
         }
       }
     };
   </script>
+  <style>
+    .brutal-shadow { box-shadow: 4px 4px 0 #121212; }
+    .brutal-btn { box-shadow: 4px 4px 0 #121212; transition: transform 0.12s ease, box-shadow 0.12s ease; }
+    .brutal-btn:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 #121212; }
+    @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+    .marquee-track { display: flex; width: max-content; animation: marquee 22s linear infinite; }
+    .reveal { opacity: 0; transform: translateY(12px); transition: opacity 0.5s ease, transform 0.5s ease; }
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
+    @media (prefers-reduced-motion: reduce) {
+      .marquee-track { animation: none; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+    }
+  </style>
 </head>
-<body class="bg-crisp text-midnight font-sans antialiased selection:bg-fiery selection:text-white">
-  <header class="sticky top-0 z-40 bg-midnight text-crisp border-b border-white/10">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-      <a href="#top" class="flex items-center gap-2.5 min-w-0">
-        <span class="w-9 h-9 rounded-xl bg-fiery text-white flex items-center justify-center font-display font-extrabold text-base shrink-0">KT</span>
-        <div class="truncate">
-          <div class="font-display font-bold text-base sm:text-lg leading-none truncate">Kebab &amp; Tacos Dejvická</div>
-          <div class="text-[11px] uppercase tracking-widest text-limegold font-semibold">Vítězné náměstí · Praha 6</div>
-        </div>
-      </a>
-
-      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-crisp/80">
-        <a href="#menu" class="hover:text-limegold transition">Tacos &amp; Kebab Menu</a>
-        <a href="#speciality" class="hover:text-limegold transition">Speciality</a>
-        <a href="#kontakt" class="hover:text-limegold transition">Kde nás najdete</a>
-      </nav>
-
-      <a href="tel:+420777073435" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-fiery text-white text-xs sm:text-sm font-semibold hover:bg-fiery/90 transition shrink-0">
-        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
-        <span class="hidden sm:inline">+420 777 073 435</span>
-        <span class="sm:hidden">Zavolat</span>
-      </a>
+<body class="bg-paper text-jet font-display antialiased selection:bg-fiery selection:text-white">
+  <!-- Hard-Bordered Animated Top Ticker -->
+  <div class="bg-fiery text-white border-b-2 border-jet py-2 overflow-hidden font-mono text-xs font-bold uppercase tracking-wider">
+    <div class="marquee-track whitespace-nowrap">
+      <span class="mx-4">DEJVICKÁ 176/1 (ROH VÁCLAVKOVA)</span> ★
+      <span class="mx-4">DENNĚ 09:00–21:00</span> ★
+      <span class="mx-4">FRENCH TACOS 200 KČ</span> ★
+      <span class="mx-4">KAPSALON 170 KČ</span> ★
+      <span class="mx-4">SHAWARMA S BBQ &amp; OLIVAMI</span> ★
+      <span class="mx-4">DEJVICKÁ 176/1 (ROH VÁCLAVKOVA)</span> ★
+      <span class="mx-4">DENNĚ 09:00–21:00</span> ★
+      <span class="mx-4">FRENCH TACOS 200 KČ</span> ★
+      <span class="mx-4">KAPSALON 170 KČ</span> ★
+      <span class="mx-4">SHAWARMA S BBQ &amp; OLIVAMI</span> ★
     </div>
+  </div>
+
+  <!-- Brutalist Header -->
+  <header class="max-w-6xl mx-auto px-4 sm:px-6 pt-5 pb-3 flex items-center justify-between gap-3">
+    <a href="#top" class="font-bold text-xl sm:text-2xl uppercase tracking-tight">
+      KEBAB &amp; TACOS <span class="text-fiery">DEJVICKÁ</span>
+    </a>
+    <a href="tel:+420777073435" class="brutal-btn px-4 py-2 bg-sticker border-2 border-jet font-mono text-xs sm:text-sm font-bold">
+      777 073 435
+    </a>
   </header>
 
   <main id="top">
-    <!-- Hero -->
-    <section class="bg-midnight text-crisp pt-8 pb-12 sm:py-16">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 grid md:grid-cols-12 gap-8 items-center">
-        <div class="md:col-span-7 space-y-5">
-          <div class="inline-flex flex-wrap items-center gap-2 text-xs font-semibold px-3 py-1.5 rounded-full bg-white/10 text-limegold border border-limegold/30">
-            <span>★ 4,7 (938 recenzí)</span>
-            <span class="text-white/40">·</span>
-            <span class="text-white">Denně 09:00 – 21:00</span>
-          </div>
-
-          <h1 class="font-display text-4xl sm:text-5xl font-extrabold leading-[1.06]">
-            French Tacos, Kapsalon &amp; Poctivý Kebab na Dejvické
-          </h1>
-
-          <p class="text-base sm:text-lg text-crisp/80 leading-relaxed max-w-xl">
-            Na rohu ulic Dejvická a Václavkova, pár kroků od Kulaťáku. Zapečené French Tacos, Shawarma s BBQ a olivami, Dürüm s mozzarellou i čerstvý halloumi s hummusem.
-          </p>
-
-          <div class="flex flex-col sm:flex-row gap-3 pt-1">
-            <a href="#menu" class="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-fiery text-white font-semibold text-sm hover:bg-fiery/90 transition">
-              Prohlédnout kompletní menu
-            </a>
-            <a href="tel:+420777073435" class="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3.5 rounded-xl border border-white/20 bg-white/5 text-white font-semibold text-sm hover:border-limegold transition">
-              Zavolat: 777 073 435
-            </a>
-          </div>
+    <!-- Asymmetric Neo-Brutalist Hero -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12 grid md:grid-cols-12 gap-8 items-center">
+      <div class="md:col-span-7 space-y-6 reveal">
+        <div class="inline-block px-3 py-1 bg-cobalt text-white font-mono text-xs font-bold border-2 border-jet">
+          ★ 4,7 / 5 (938 RECENZÍ) · U VÍTĚZNÉHO NÁMĚSTÍ
         </div>
 
-        <div class="md:col-span-5">
-          <div class="aspect-[16/10] sm:aspect-[4/3] rounded-2xl bg-gradient-to-br from-white/5 via-fiery/15 to-limegold/15 border-2 border-dashed border-white/25 flex flex-col items-center justify-center p-6 text-center">
-            <div class="w-12 h-12 rounded-full bg-midnight border border-white/15 flex items-center justify-center mb-3">
-              <svg class="w-6 h-6 text-limegold" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-            </div>
-            <p class="font-display font-bold text-lg text-white">Prostor pro Vaši reálnou fotografii</p>
-            <p class="text-xs text-white/65 mt-1 max-w-xs">Sem doplníme reálné fotky Vašich French Tacos, Kapsalonu a bistra na rohu Dejvické.</p>
-          </div>
-        </div>
-      </div>
-    </section>
+        <h1 class="text-4xl sm:text-6xl font-bold uppercase leading-[0.98] tracking-tight">
+          French Tacos, Kapsalon &amp; Kebab na rohu Dejvické.
+        </h1>
 
-    <!-- Highlights -->
-    <section id="speciality" class="py-10 bg-white border-b border-midnight/10">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 grid sm:grid-cols-3 gap-4 text-sm">
-        <div class="p-4 rounded-xl bg-crisp border border-midnight/10">
-          <div class="font-display font-bold text-base text-fiery mb-1">French Tacos &amp; Kapsalon</div>
-          <p class="text-midnight/75">Zapečená tortila plněná masem či nuggety, hranolky a sýrovou omáčkou.</p>
-        </div>
-        <div class="p-4 rounded-xl bg-crisp border border-midnight/10">
-          <div class="font-display font-bold text-base text-fiery mb-1">Shawarma &amp; Hummus</div>
-          <p class="text-midnight/75">Speciální kombinace s BBQ omáčkou, olivami, mozzarellou nebo jemným hummusem.</p>
-        </div>
-        <div class="p-4 rounded-xl bg-crisp border border-midnight/10">
-          <div class="font-display font-bold text-base text-fiery mb-1">Otevřeno od 09:00</div>
-          <p class="text-midnight/75">Každý den od devíti ráno do devíti večer hned u metra Dejvická.</p>
-        </div>
-      </div>
-    </section>
+        <p class="font-mono text-sm sm:text-base text-jet/80 max-w-xl leading-relaxed">
+          Zapečené French Tacos s nuggety nebo kebabem, Dürüm s mozzarellou a hummusem, Shawarma s BBQ a olivami i halloumi. Otevřeno každý den 09:00–21:00.
+        </p>
 
-    <!-- Interactive Menu -->
-    <section id="menu" class="py-14">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7">
-          <div>
-            <span class="text-xs font-bold uppercase tracking-widest text-fiery">Široký výběr</span>
-            <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-midnight mt-1">Menu &amp; Ceník</h2>
-          </div>
-          <p class="text-xs text-midnight/60">Vyberte si kategorii podle chuti</p>
-        </div>
-
-        <div class="flex flex-wrap gap-2 mb-7">
-          <button onclick="showTab('tacos')" id="tab-tacos" class="menu-tab px-4 py-2 rounded-full text-sm font-semibold bg-fiery text-white transition">French Tacos &amp; Kapsalon</button>
-          <button onclick="showTab('durum')" id="tab-durum" class="menu-tab px-4 py-2 rounded-full text-sm font-semibold bg-white border border-midnight/15 text-midnight hover:border-fiery transition">Dürüm &amp; Shawarma</button>
-          <button onclick="showTab('doner')" id="tab-doner" class="menu-tab px-4 py-2 rounded-full text-sm font-semibold bg-white border border-midnight/15 text-midnight hover:border-fiery transition">Döner, Talíře &amp; Vege</button>
-        </div>
-
-        <!-- French Tacos & Kapsalon -->
-        <div id="panel-tacos" class="menu-panel grid sm:grid-cols-2 gap-4">
-          <div class="p-4 rounded-xl bg-white border border-midnight/10 flex justify-between items-start gap-4">
-            <div>
-              <h3 class="font-bold text-base">French Tacos Kebab</h3>
-              <p class="text-xs text-midnight/65 mt-0.5">Kebab maso, hranolky, sýrová omáčka a dresink v zapečené tortile</p>
-            </div>
-            <span class="font-extrabold text-fiery whitespace-nowrap">~200 Kč</span>
-          </div>
-          <div class="p-4 rounded-xl bg-white border border-midnight/10 flex justify-between items-start gap-4">
-            <div>
-              <h3 class="font-bold text-base">French Tacos s nuggety</h3>
-              <p class="text-xs text-midnight/65 mt-0.5">Křupavé kuřecí nuggety, hranolky a sýrový základ</p>
-            </div>
-            <span class="font-extrabold text-fiery whitespace-nowrap">~200 Kč</span>
-          </div>
-          <div class="p-4 rounded-xl bg-white border border-midnight/10 flex justify-between items-start gap-4">
-            <div>
-              <h3 class="font-bold text-base">Spicy / Speciál Tacos</h3>
-              <p class="text-xs text-midnight/65 mt-0.5">Pro milovníky výraznější a pikantní chuti</p>
-            </div>
-            <span class="font-extrabold text-fiery whitespace-nowrap">~210 Kč</span>
-          </div>
-          <div class="p-4 rounded-xl bg-white border border-midnight/10 flex justify-between items-start gap-4">
-            <div>
-              <h3 class="font-bold text-base">Kapsalon</h3>
-              <p class="text-xs text-midnight/65 mt-0.5">Zapečené hranolky s kebab masem, rozpuštěným sýrem a čerstvým salátem</p>
-            </div>
-            <span class="font-extrabold text-fiery whitespace-nowrap">~170 Kč</span>
-          </div>
-        </div>
-
-        <!-- Durum & Shawarma -->
-        <div id="panel-durum" class="menu-panel hidden grid sm:grid-cols-2 gap-4">
-          <div class="p-4 rounded-xl bg-white border border-midnight/10 flex justify-between items-start gap-4">
-            <div>
-              <h3 class="font-bold text-base">Dürüm Klasik</h3>
-              <p class="text-xs text-midnight/65 mt-0.5">Kebab maso, zelenina a omáčka v čerstvé tortile</p>
-            </div>
-            <span class="font-extrabold text-fiery whitespace-nowrap">175–185 Kč</span>
-          </div>
-          <div class="p-4 rounded-xl bg-white border border-midnight/10 flex justify-between items-start gap-4">
-            <div>
-              <h3 class="font-bold text-base">Dürüm s hranolky / Spicy Dürüm</h3>
-              <p class="text-xs text-midnight/65 mt-0.5">Plněný hranolky přímo uvnitř nebo v pálivé verzi</p>
-            </div>
-            <span class="font-extrabold text-fiery whitespace-nowrap">200–210 Kč</span>
-          </div>
-          <div class="p-4 rounded-xl bg-white border border-midnight/10 flex justify-between items-start gap-4">
-            <div>
-              <h3 class="font-bold text-base">Dürüm Mega</h3>
-              <p class="text-xs text-midnight/65 mt-0.5">Větší porce masa a oblohy pro velký hlad</p>
-            </div>
-            <span class="font-extrabold text-fiery whitespace-nowrap">195–210 Kč</span>
-          </div>
-          <div class="p-4 rounded-xl bg-white border border-midnight/10 flex justify-between items-start gap-4">
-            <div>
-              <h3 class="font-bold text-base">Dürüm s Mozzarellou / Hummusem</h3>
-              <p class="text-xs text-midnight/65 mt-0.5">Jemná mozzarella nebo krémový hummus v tortile</p>
-            </div>
-            <span class="font-extrabold text-fiery whitespace-nowrap">~210 Kč</span>
-          </div>
-          <div class="p-4 rounded-xl bg-white border border-midnight/10 flex justify-between items-start gap-4">
-            <div>
-              <h3 class="font-bold text-base">Shawarma Döner s BBQ a olivami</h3>
-              <p class="text-xs text-midnight/65 mt-0.5">Speciální receptura s BBQ omáčkou a černými olivami</p>
-            </div>
-            <span class="font-extrabold text-fiery whitespace-nowrap">~220 Kč</span>
-          </div>
-        </div>
-
-        <!-- Doner, Talire & Vege -->
-        <div id="panel-doner" class="menu-panel hidden grid sm:grid-cols-2 gap-4">
-          <div class="p-4 rounded-xl bg-white border border-midnight/10 flex justify-between items-start gap-4">
-            <div>
-              <h3 class="font-bold text-base">Döner v chlebu Klasik</h3>
-              <p class="text-xs text-midnight/65 mt-0.5">Opečený chléb, maso, salát a dresink</p>
-            </div>
-            <span class="font-extrabold text-fiery whitespace-nowrap">155–185 Kč</span>
-          </div>
-          <div class="p-4 rounded-xl bg-white border border-midnight/10 flex justify-between items-start gap-4">
-            <div>
-              <h3 class="font-bold text-base">Mega / Speciál Döner</h3>
-              <p class="text-xs text-midnight/65 mt-0.5">Extra nálož masa v křupavém chlebu</p>
-            </div>
-            <span class="font-extrabold text-fiery whitespace-nowrap">185–215 Kč</span>
-          </div>
-          <div class="p-4 rounded-xl bg-white border border-midnight/10 flex justify-between items-start gap-4">
-            <div>
-              <h3 class="font-bold text-base">Box s hranolky</h3>
-              <p class="text-xs text-midnight/65 mt-0.5">Praktický kebab box s hranolky a omáčkou</p>
-            </div>
-            <span class="font-extrabold text-fiery whitespace-nowrap">~125 Kč</span>
-          </div>
-          <div class="p-4 rounded-xl bg-white border border-midnight/10 flex justify-between items-start gap-4">
-            <div>
-              <h3 class="font-bold text-base">Kebab talíř</h3>
-              <p class="text-xs text-midnight/65 mt-0.5">Velká porce na talíři s přílohou a čerstvým salátem</p>
-            </div>
-            <span class="font-extrabold text-fiery whitespace-nowrap">230–250 Kč</span>
-          </div>
-          <div class="p-4 rounded-xl bg-white border border-midnight/10 flex justify-between items-start gap-4">
-            <div>
-              <h3 class="font-bold text-base">Halloumi Wrap / Box / Talíř s hummusem</h3>
-              <p class="text-xs text-midnight/65 mt-0.5">Grilovaný halloumi v kombinaci s hummusem a zeleninou</p>
-            </div>
-            <span class="font-extrabold text-fiery whitespace-nowrap">185–220 Kč</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contact -->
-    <section id="kontakt" class="py-14 bg-white border-t border-midnight/10">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 grid md:grid-cols-12 gap-8 items-start">
-        <div class="md:col-span-5 space-y-4">
-          <div>
-            <span class="text-xs font-bold uppercase tracking-widest text-fiery">Dejvice · Praha 6</span>
-            <h2 class="font-display text-3xl font-extrabold text-midnight mt-1">Kebab &amp; Tacos Dejvická</h2>
-          </div>
-          <div class="space-y-3 text-sm">
-            <div class="p-4 rounded-xl bg-crisp border border-midnight/10">
-              <div class="font-semibold">Adresa</div>
-              <div class="text-midnight/80">Dejvická 176/1 (roh Václavkova, u Vítězného náměstí), 160 00 Praha 6</div>
-            </div>
-            <div class="p-4 rounded-xl bg-crisp border border-midnight/10">
-              <div class="font-semibold">Otevírací doba</div>
-              <div class="text-midnight/80">Pondělí – Neděle: 09:00 – 21:00</div>
-            </div>
-            <div class="p-4 rounded-xl bg-crisp border border-midnight/10">
-              <div class="font-semibold">Telefon</div>
-              <a href="tel:+420777073435" class="text-fiery font-bold text-base hover:underline">+420 777 073 435</a>
-            </div>
-          </div>
-          <a href="https://maps.google.com/?q=Dejvická+176/1,+160+00+Praha+6" target="_blank" rel="noopener" class="w-full sm:w-auto inline-flex items-center justify-center px-5 py-3 rounded-xl bg-midnight text-white text-sm font-semibold hover:bg-midnight/90 transition">
-            Otevřít v Google Mapách
+        <div class="flex flex-col sm:flex-row gap-3 pt-1">
+          <a href="#menu" class="brutal-btn w-full sm:w-auto text-center px-7 py-3.5 bg-fiery text-white border-2 border-jet font-bold uppercase text-sm tracking-wide">
+            Otevřít ceník →
+          </a>
+          <a href="tel:+420777073435" class="brutal-btn w-full sm:w-auto text-center px-7 py-3.5 bg-white border-2 border-jet font-mono font-bold text-sm">
+            +420 777 073 435
           </a>
         </div>
-        <div class="md:col-span-7">
-          <div class="rounded-2xl overflow-hidden border border-midnight/15 shadow-sm h-72 sm:h-96 bg-crisp">
-            <iframe
-              title="Mapa Kebab & Tacos Dejvická"
-              src="https://www.google.com/maps?q=Dejvick%C3%A1+176/1,+Praha+6&output=embed"
-              class="w-full h-full border-0"
-              loading="lazy"
-              referrerpolicy="no-referrer-when-downgrade">
-            </iframe>
+      </div>
+
+      <div class="md:col-span-5 relative reveal">
+        <div class="border-2 border-jet brutal-shadow bg-white p-2">
+          <img src="./assets/hero.jpg" alt="Kebab & Tacos Dejvická – French Tacos a Kebab" class="w-full aspect-[4/3] object-cover border border-jet" />
+        </div>
+        <div class="inline-block sm:absolute sm:-bottom-4 sm:-left-4 mt-3 sm:mt-0 px-3 py-2 bg-sticker border-2 border-jet brutal-shadow font-mono text-xs font-bold -rotate-2">
+          FRENCH TACOS 200 KČ · KAPSALON 170 KČ
+        </div>
+      </div>
+    </section>
+
+    <!-- Neo-Brutalist Sticker-Tab Menu -->
+    <section id="menu" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 reveal">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+        <h2 class="text-3xl sm:text-5xl font-bold uppercase tracking-tight">Menu &amp; Ceník</h2>
+        <span class="font-mono text-xs uppercase bg-white px-3 py-1 border-2 border-jet">Vše čerstvě připraveno</span>
+      </div>
+
+      <div class="flex flex-wrap gap-3 mb-7">
+        <button onclick="showSticker('tacos')" id="st-tacos" class="st-tab brutal-btn px-4 py-2.5 border-2 border-jet bg-fiery text-white font-bold text-sm uppercase">French Tacos &amp; Kapsalon</button>
+        <button onclick="showSticker('durum')" id="st-durum" class="st-tab brutal-btn px-4 py-2.5 border-2 border-jet bg-white text-jet font-bold text-sm uppercase">Dürüm &amp; Shawarma</button>
+        <button onclick="showSticker('doner')" id="st-doner" class="st-tab brutal-btn px-4 py-2.5 border-2 border-jet bg-white text-jet font-bold text-sm uppercase">Döner, Talíře &amp; Vege</button>
+      </div>
+
+      <!-- Panel Tacos -->
+      <div id="sp-tacos" class="sp-panel border-2 border-jet brutal-shadow bg-white divide-y-2 divide-jet">
+        <div class="p-4 sm:p-5 flex justify-between items-center gap-4">
+          <div>
+            <div class="font-bold text-lg">French Tacos Kebab</div>
+            <div class="font-mono text-xs text-jet/70">Zapečená tortila, kebab maso, hranolky, sýrová omáčka</div>
           </div>
+          <span class="font-mono font-bold px-3 py-1 bg-sticker border-2 border-jet shrink-0">~200 Kč</span>
+        </div>
+        <div class="p-4 sm:p-5 flex justify-between items-center gap-4">
+          <div>
+            <div class="font-bold text-lg">French Tacos s nuggety</div>
+            <div class="font-mono text-xs text-jet/70">Křupavé kuřecí nuggety, hranolky a sýrová omáčka</div>
+          </div>
+          <span class="font-mono font-bold px-3 py-1 bg-sticker border-2 border-jet shrink-0">~200 Kč</span>
+        </div>
+        <div class="p-4 sm:p-5 flex justify-between items-center gap-4">
+          <div>
+            <div class="font-bold text-lg">Spicy / Speciál Tacos</div>
+            <div class="font-mono text-xs text-jet/70">Pikantnější nebo speciální kombinace</div>
+          </div>
+          <span class="font-mono font-bold px-3 py-1 bg-sticker border-2 border-jet shrink-0">~210 Kč</span>
+        </div>
+        <div class="p-4 sm:p-5 flex justify-between items-center gap-4">
+          <div>
+            <div class="font-bold text-lg">Kapsalon</div>
+            <div class="font-mono text-xs text-jet/70">Zapečené hranolky, kebab maso, rozpuštěný sýr a čerstvý salát</div>
+          </div>
+          <span class="font-mono font-bold px-3 py-1 bg-fiery text-white border-2 border-jet shrink-0">~170 Kč</span>
+        </div>
+      </div>
+
+      <!-- Panel Durum -->
+      <div id="sp-durum" class="sp-panel hidden border-2 border-jet brutal-shadow bg-white divide-y-2 divide-jet">
+        <div class="p-4 sm:p-5 flex justify-between items-center gap-4">
+          <div>
+            <div class="font-bold text-lg">Dürüm Klasik</div>
+            <div class="font-mono text-xs text-jet/70">Tortila, kebab maso, zelenina, dresink</div>
+          </div>
+          <span class="font-mono font-bold px-3 py-1 bg-sticker border-2 border-jet shrink-0">175–185 Kč</span>
+        </div>
+        <div class="p-4 sm:p-5 flex justify-between items-center gap-4">
+          <div>
+            <div class="font-bold text-lg">Dürüm s hranolky / Spicy Dürüm</div>
+            <div class="font-mono text-xs text-jet/70">S hranolky uvnitř nebo v pálivé verzi</div>
+          </div>
+          <span class="font-mono font-bold px-3 py-1 bg-sticker border-2 border-jet shrink-0">200–210 Kč</span>
+        </div>
+        <div class="p-4 sm:p-5 flex justify-between items-center gap-4">
+          <div>
+            <div class="font-bold text-lg">Dürüm Mega</div>
+            <div class="font-mono text-xs text-jet/70">Extra velká porce masa i zeleniny</div>
+          </div>
+          <span class="font-mono font-bold px-3 py-1 bg-sticker border-2 border-jet shrink-0">195–210 Kč</span>
+        </div>
+        <div class="p-4 sm:p-5 flex justify-between items-center gap-4">
+          <div>
+            <div class="font-bold text-lg">Dürüm s Mozzarellou / Hummusem</div>
+            <div class="font-mono text-xs text-jet/70">Jemná mozzarella nebo krémový hummus</div>
+          </div>
+          <span class="font-mono font-bold px-3 py-1 bg-sticker border-2 border-jet shrink-0">~210 Kč</span>
+        </div>
+        <div class="p-4 sm:p-5 flex justify-between items-center gap-4">
+          <div>
+            <div class="font-bold text-lg">Shawarma Döner s BBQ a olivami</div>
+            <div class="font-mono text-xs text-jet/70">Speciál s BBQ omáčkou a olivami</div>
+          </div>
+          <span class="font-mono font-bold px-3 py-1 bg-fiery text-white border-2 border-jet shrink-0">~220 Kč</span>
+        </div>
+      </div>
+
+      <!-- Panel Doner -->
+      <div id="sp-doner" class="sp-panel hidden border-2 border-jet brutal-shadow bg-white divide-y-2 divide-jet">
+        <div class="p-4 sm:p-5 flex justify-between items-center gap-4">
+          <div>
+            <div class="font-bold text-lg">Döner v chlebu Klasik</div>
+            <div class="font-mono text-xs text-jet/70">Křupavý chléb, kebab maso, salát</div>
+          </div>
+          <span class="font-mono font-bold px-3 py-1 bg-sticker border-2 border-jet shrink-0">155–185 Kč</span>
+        </div>
+        <div class="p-4 sm:p-5 flex justify-between items-center gap-4">
+          <div>
+            <div class="font-bold text-lg">Mega / Speciál Döner v chlebu</div>
+            <div class="font-mono text-xs text-jet/70">Pořádná nálož masa</div>
+          </div>
+          <span class="font-mono font-bold px-3 py-1 bg-sticker border-2 border-jet shrink-0">185–215 Kč</span>
+        </div>
+        <div class="p-4 sm:p-5 flex justify-between items-center gap-4">
+          <div>
+            <div class="font-bold text-lg">Box s hranolky</div>
+            <div class="font-mono text-xs text-jet/70">Praktický box s hranolky a omáčkou</div>
+          </div>
+          <span class="font-mono font-bold px-3 py-1 bg-sticker border-2 border-jet shrink-0">~125 Kč</span>
+        </div>
+        <div class="p-4 sm:p-5 flex justify-between items-center gap-4">
+          <div>
+            <div class="font-bold text-lg">Kebab talíř</div>
+            <div class="font-mono text-xs text-jet/70">Velká porce na talíři s přílohou a salátem</div>
+          </div>
+          <span class="font-mono font-bold px-3 py-1 bg-sticker border-2 border-jet shrink-0">230–250 Kč</span>
+        </div>
+        <div class="p-4 sm:p-5 flex justify-between items-center gap-4">
+          <div>
+            <div class="font-bold text-lg">Halloumi Wrap / Box / Talíř s hummusem</div>
+            <div class="font-mono text-xs text-jet/70">Grilovaný halloumi s hummusem a zeleninou</div>
+          </div>
+          <span class="font-mono font-bold px-3 py-1 bg-cobalt text-white border-2 border-jet shrink-0">185–220 Kč</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Location -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 pb-16 reveal">
+      <div class="border-2 border-jet brutal-shadow bg-white p-6 sm:p-8 grid md:grid-cols-12 gap-8 items-center">
+        <div class="md:col-span-5 space-y-4">
+          <div class="font-mono text-xs font-bold uppercase text-fiery">Praha 6 – Dejvice</div>
+          <h2 class="text-3xl font-bold uppercase">Dejvická 176/1</h2>
+          <p class="font-mono text-xs sm:text-sm text-jet/80 leading-relaxed">
+            Roh ulic Dejvická a Václavkova (u Vítězného náměstí)<br />
+            Denně: 09:00 – 21:00<br />
+            Tel: <a href="tel:+420777073435" class="font-bold underline">+420 777 073 435</a>
+          </p>
+          <a href="https://maps.google.com/?q=Dejvická+176/1,+160+00+Praha+6" target="_blank" rel="noopener" class="brutal-btn inline-block w-full sm:w-auto text-center px-5 py-3 bg-cobalt text-white border-2 border-jet font-bold uppercase text-xs tracking-wider">
+            Otevřít v Mapách →
+          </a>
+        </div>
+        <div class="md:col-span-7 h-72 sm:h-80 border-2 border-jet">
+          <iframe title="Mapa Kebab & Tacos Dejvická" src="https://www.google.com/maps?q=Dejvick%C3%A1+176/1,+Praha+6&output=embed" class="w-full h-full border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="bg-midnight text-crisp/80 pt-8 pb-24 sm:py-10 text-xs">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-center sm:text-left">
-      <div>© Kebab &amp; Tacos Dejvická · Dejvická 176/1, Praha 6</div>
-      <div class="text-crisp/50">Ukázkový návrh webu · Fotografie budou nahrazeny reálnými snímky podniku</div>
+  <footer class="border-t-2 border-jet bg-white pt-6 pb-24 sm:py-8 font-mono text-xs">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row justify-between gap-2 text-center sm:text-left">
+      <div>KEBAB &amp; TACOS DEJVICKÁ · Dejvická 176/1, Praha 6</div>
+      <div>+420 777 073 435 · Denně 09:00–21:00</div>
     </div>
   </footer>
 
-  <!-- Sticky Mobile Bottom Bar -->
-  <div class="sm:hidden fixed bottom-0 inset-x-0 z-50 bg-midnight/95 backdrop-blur border-t border-white/15 px-4 py-2.5 flex gap-2.5">
-    <a href="tel:+420777073435" class="flex-1 inline-flex items-center justify-center gap-2 py-3 rounded-xl bg-fiery text-white font-semibold text-sm">
-      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
-      <span>Zavolat</span>
-    </a>
-    <a href="https://maps.google.com/?q=Dejvická+176/1,+160+00+Praha+6" target="_blank" rel="noopener" class="flex-1 inline-flex items-center justify-center gap-2 py-3 rounded-xl bg-white text-midnight font-semibold text-sm">
-      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-      <span>Mapa</span>
-    </a>
+  <!-- Mobile Sticky Bar -->
+  <div class="sm:hidden fixed bottom-0 inset-x-0 z-50 bg-paper border-t-2 border-jet px-4 py-2.5 flex gap-2.5">
+    <a href="tel:+420777073435" class="flex-1 py-3 bg-fiery text-white border-2 border-jet text-center font-bold uppercase text-xs">Zavolat</a>
+    <a href="https://maps.google.com/?q=Dejvická+176/1,+160+00+Praha+6" target="_blank" rel="noopener" class="flex-1 py-3 bg-sticker text-jet border-2 border-jet text-center font-bold uppercase text-xs">Mapa</a>
   </div>
 
   <script>
-    function showTab(name) {
-      document.querySelectorAll('.menu-panel').forEach(p => p.classList.add('hidden'));
-      document.getElementById('panel-' + name).classList.remove('hidden');
-      document.querySelectorAll('.menu-tab').forEach(btn => {
-        btn.classList.remove('bg-fiery', 'text-white');
-        btn.classList.add('bg-white', 'border', 'border-midnight/15', 'text-midnight');
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-visible'); obs.unobserve(e.target); } });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+    function showSticker(name) {
+      document.querySelectorAll('.sp-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('sp-' + name).classList.remove('hidden');
+      document.querySelectorAll('.st-tab').forEach(b => {
+        b.classList.remove('bg-fiery', 'text-white');
+        b.classList.add('bg-white', 'text-jet');
       });
-      const active = document.getElementById('tab-' + name);
+      const active = document.getElementById('st-' + name);
       active.classList.add('bg-fiery', 'text-white');
-      active.classList.remove('bg-white', 'border', 'border-midnight/15', 'text-midnight');
+      active.classList.remove('bg-white', 'text-jet');
     }
   </script>
 </body>
